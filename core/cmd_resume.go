@@ -4,7 +4,6 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
-	"path/filepath"
 	"regexp"
 	"runtime"
 	"strings"
@@ -23,20 +22,13 @@ func shortSID(sid string) string {
 	return sid
 }
 
-// samePathLocal compares two filesystem paths for equality after Abs+Clean.
-// Linux is case-sensitive; macOS / Windows fold case (HFS+ / APFS / NTFS
-// default to case-insensitive on volumes most users have).
+// samePathLocal compares two filesystem paths for equality after normalization
+// (Clean + EvalSymlinks via normalizeWorkspacePath, with graceful fallback when
+// the path doesn't exist). Linux is case-sensitive; macOS / Windows fold case
+// (HFS+ / APFS / NTFS default to case-insensitive on volumes most users have).
 func samePathLocal(a, b string) bool {
-	pa, err := filepath.Abs(a)
-	if err != nil {
-		pa = a
-	}
-	pb, err := filepath.Abs(b)
-	if err != nil {
-		pb = b
-	}
-	pa = filepath.Clean(pa)
-	pb = filepath.Clean(pb)
+	pa := normalizeWorkspacePath(a)
+	pb := normalizeWorkspacePath(b)
 	if runtime.GOOS == "darwin" || runtime.GOOS == "windows" {
 		return strings.EqualFold(pa, pb)
 	}
@@ -85,12 +77,20 @@ func (e *Engine) cmdResume(p Platform, msg *Message, args []string) {
 		return
 	}
 
+	if strings.TrimSpace(targetDir) == "" {
+		slog.Info("audit: resume_not_found",
+			"user_id", msg.UserID, "platform", msg.Platform,
+			"project", e.name, "sid", sid, "reason", "empty_dir")
+		e.reply(p, msg.ReplyCtx, fmt.Sprintf(e.i18n.T(MsgResumeNotFound), shortSID(sid)))
+		return
+	}
+
 	// 5. compare with current work dir; switch if different
 	currentDir := e.commandWorkDir(agent, msg)
 	crossDir := !samePathLocal(currentDir, targetDir)
 	if crossDir {
-		if err := e.applyResumeWorkDir(agent, targetDir); err != nil {
-			slog.Warn("audit: resume_locate_error",
+		if err := e.applyResumeWorkDir(agent, interactiveKey, targetDir); err != nil {
+			slog.Warn("audit: resume_workdir_error",
 				"user_id", msg.UserID, "platform", msg.Platform,
 				"project", e.name, "sid", sid, "error", err)
 			e.reply(p, msg.ReplyCtx, e.i18n.Tf(MsgResumeError, err))
@@ -112,20 +112,28 @@ func (e *Engine) cmdResume(p Platform, msg *Message, args []string) {
 }
 
 // applyResumeWorkDir applies a work-directory switch as part of /resume.
-// Same two side effects as dirApply's success path:
+// Mirrors dirApply's success-path side effects (multi-workspace aware):
 //
-//	switcher.SetWorkDir(dir)
-//	e.projectState.SetWorkDirOverride(dir)
+//	if !multiWorkspace: switcher.SetWorkDir(dir)
+//	projectState.SetWorkspaceDirOverride(interactiveKey, dir) | SetWorkDirOverride(dir)
+//	projectState.Save()
 //
 // Returns an error if the agent does not implement WorkDirSwitcher.
-func (e *Engine) applyResumeWorkDir(agent Agent, dir string) error {
+func (e *Engine) applyResumeWorkDir(agent Agent, interactiveKey, dir string) error {
 	switcher, ok := agent.(WorkDirSwitcher)
 	if !ok {
 		return fmt.Errorf("agent %q does not support work-dir switching", agent.Name())
 	}
-	switcher.SetWorkDir(dir)
+	if !e.multiWorkspace {
+		switcher.SetWorkDir(dir)
+	}
 	if e.projectState != nil {
-		e.projectState.SetWorkDirOverride(dir)
+		if e.multiWorkspace {
+			e.projectState.SetWorkspaceDirOverride(interactiveKey, dir)
+		} else {
+			e.projectState.SetWorkDirOverride(dir)
+		}
+		e.projectState.Save()
 	}
 	return nil
 }
