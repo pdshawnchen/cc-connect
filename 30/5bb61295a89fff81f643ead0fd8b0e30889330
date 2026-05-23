@@ -1,0 +1,23 @@
+README.md
+  s_e7075b9cdc5cc6::t_f0f3bef70b7cbd 393
+CHANGELOG.md
+  s_e7075b9cdc5cc6::t_8e9f8e0a427bbe 3-7
+README.zh-CN.md
+  s_e7075b9cdc5cc6::t_a8ff033d349d07 393
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.0",
+  "base_commit_sha": "305bb61295a89fff81f643ead0fd8b0e30889330",
+  "prompts": {},
+  "sessions": {
+    "s_e7075b9cdc5cc6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8a94cc34-48cd-4cf4-b182-b378432c8206",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "chenxiangjing <chenxiangjing@insta360.com>"
+    }
+  }
+}
