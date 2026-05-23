@@ -4655,6 +4655,7 @@ var builtinCommands = []struct {
 	{[]string{"new"}, "new"},
 	{[]string{"list", "sessions"}, "list"},
 	{[]string{"switch"}, "switch"},
+	{[]string{"resume"}, "resume"},
 	{[]string{"name", "rename"}, "name"},
 	{[]string{"current"}, "current"},
 	{[]string{"status"}, "status"},
@@ -4825,6 +4826,8 @@ func (e *Engine) handleCommand(p Platform, msg *Message, raw string) bool {
 		e.cmdList(p, msg, args)
 	case "switch":
 		e.cmdSwitch(p, msg, args)
+	case "resume":
+		e.cmdResume(p, msg, args)
 	case "name":
 		e.cmdName(p, msg, args)
 	case "current":
