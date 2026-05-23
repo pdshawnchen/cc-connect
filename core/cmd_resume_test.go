@@ -174,6 +174,31 @@ func TestCmdResume_CrossWorkDir_NoSwitcher(t *testing.T) {
 	}
 }
 
+func TestCmdResume_CrossWorkDir_MultiWorkspace(t *testing.T) {
+	a := &stubLocatorAgent{dir: "/tmp/target", workDir: "/tmp/source"}
+	p := &stubPlatformEngine{n: "test"}
+	e := NewEngine("test", a, []Platform{p}, "", LangEnglish)
+	e.multiWorkspace = true
+	e.projectState = NewProjectStateStore("")
+
+	e.handleCommand(p, &Message{
+		SessionKey: "u1",
+		ReplyCtx:   "r1",
+		UserID:     "u1",
+		Platform:   "test",
+	}, "/resume "+validSID)
+
+	if a.setCalls != 0 {
+		t.Fatalf("SetWorkDir calls = %d, want 0 in multi-workspace mode", a.setCalls)
+	}
+	if got := e.projectState.WorkspaceDirOverride("u1"); got != "/tmp/target" {
+		t.Fatalf("WorkspaceDirOverride(u1) = %q, want /tmp/target", got)
+	}
+	if got := e.projectState.WorkDirOverride(); got == "/tmp/target" {
+		t.Fatalf("WorkDirOverride should not be set to /tmp/target in multi-workspace mode")
+	}
+}
+
 func TestCmdResume_DisabledByRole(t *testing.T) {
 	e := newTestEngine()
 	e.disabledCmds = map[string]bool{"resume": true}

@@ -67,7 +67,7 @@ func (e *Engine) cmdResume(p Platform, msg *Message, args []string) {
 		slog.Info("audit: resume_not_found",
 			"user_id", msg.UserID, "platform", msg.Platform,
 			"project", e.name, "sid", sid)
-		e.reply(p, msg.ReplyCtx, fmt.Sprintf(e.i18n.T(MsgResumeNotFound), shortSID(sid)))
+		e.reply(p, msg.ReplyCtx, e.i18n.Tf(MsgResumeNotFound, shortSID(sid)))
 		return
 	case err != nil:
 		slog.Warn("audit: resume_locate_error",
@@ -81,7 +81,7 @@ func (e *Engine) cmdResume(p Platform, msg *Message, args []string) {
 		slog.Info("audit: resume_not_found",
 			"user_id", msg.UserID, "platform", msg.Platform,
 			"project", e.name, "sid", sid, "reason", "empty_dir")
-		e.reply(p, msg.ReplyCtx, fmt.Sprintf(e.i18n.T(MsgResumeNotFound), shortSID(sid)))
+		e.reply(p, msg.ReplyCtx, e.i18n.Tf(MsgResumeNotFound, shortSID(sid)))
 		return
 	}
 
