@@ -1,0 +1,23 @@
+docs/superpowers/specs/2026-05-23-resume-command-design.md
+  s_e7075b9cdc5cc6::t_93ad81225bd0ba 260-262
+  s_e7075b9cdc5cc6::t_a2cf5a7c2e5f01 179
+  s_e7075b9cdc5cc6::t_dfa4ebd16f2f4a 1-73,75-178,180-259,263-265,269-426
+  s_e7075b9cdc5cc6::t_2374a4131b1938 74
+  s_e7075b9cdc5cc6::t_829b4b05ef0726 266-268
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.0",
+  "base_commit_sha": "f329f08ee38b074031937d0172de37da49e8d8d1",
+  "prompts": {},
+  "sessions": {
+    "s_e7075b9cdc5cc6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8a94cc34-48cd-4cf4-b182-b378432c8206",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "chenxiangjing <chenxiangjing@insta360.com>"
+    }
+  }
+}
