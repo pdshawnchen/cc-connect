@@ -554,6 +554,13 @@ const (
 	MsgBuiltinCmdDir       MsgKey = "dir"
 	MsgBuiltinCmdDiff      MsgKey = "diff"
 	MsgBuiltinCmdPs        MsgKey = "ps"
+	MsgBuiltinCmdResume    MsgKey = "resume"
+
+	MsgResumeUsage       MsgKey = "resume_usage"
+	MsgResumeUnsupported MsgKey = "resume_unsupported"
+	MsgResumeNotFound    MsgKey = "resume_not_found"
+	MsgResumeError       MsgKey = "resume_error"
+	MsgResumeSuccess     MsgKey = "resume_success"
 
 	MsgDiffEmpty       MsgKey = "diff_empty"
 	MsgDiffNoDiff2HTML MsgKey = "diff_no_diff2html"
@@ -3438,6 +3445,48 @@ var messages = map[MsgKey]map[Language]string{
 		LangTraditionalChinese: "管理定時任務，參數: [add|list|del|enable|disable]",
 		LangJapanese:           "スケジュールタスク管理、引数: [add|list|del|enable|disable]",
 		LangSpanish:            "Gestionar tareas programadas, arg: [add|list|del|enable|disable]",
+	},
+	MsgBuiltinCmdResume: {
+		LangEnglish:            "Resume a session by full UUID across work dirs, arg: <session-id>",
+		LangChinese:            "按完整 UUID 跨目录恢复会话，参数: <session-id>",
+		LangTraditionalChinese: "按完整 UUID 跨目錄恢復會話，參數: <session-id>",
+		LangJapanese:           "完全な UUID でディレクトリを跨いでセッションを復元、引数: <session-id>",
+		LangSpanish:            "Reanudar sesión por UUID completo entre directorios, arg: <session-id>",
+	},
+	MsgResumeUsage: {
+		LangEnglish:            "Usage: /resume <session-id>  (full UUID required)",
+		LangChinese:            "用法: /resume <session-id>  (须完整 UUID)",
+		LangTraditionalChinese: "用法: /resume <session-id>  (須完整 UUID)",
+		LangJapanese:           "使い方: /resume <session-id>  (完全な UUID が必要)",
+		LangSpanish:            "Uso: /resume <session-id>  (UUID completo requerido)",
+	},
+	MsgResumeUnsupported: {
+		LangEnglish:            "/resume not supported by current agent: %s",
+		LangChinese:            "/resume 当前 agent 不支持: %s",
+		LangTraditionalChinese: "/resume 當前 agent 不支援: %s",
+		LangJapanese:           "/resume は現在の agent ではサポートされていません: %s",
+		LangSpanish:            "/resume no soportado por el agent actual: %s",
+	},
+	MsgResumeNotFound: {
+		LangEnglish:            "Session not found: %s",
+		LangChinese:            "未找到 session: %s",
+		LangTraditionalChinese: "未找到 session: %s",
+		LangJapanese:           "セッションが見つかりません: %s",
+		LangSpanish:            "Sesión no encontrada: %s",
+	},
+	MsgResumeError: {
+		LangEnglish:            "Resume failed: %v",
+		LangChinese:            "恢复会话失败: %v",
+		LangTraditionalChinese: "恢復會話失敗: %v",
+		LangJapanese:           "セッションの復元に失敗: %v",
+		LangSpanish:            "Error al reanudar: %v",
+	},
+	MsgResumeSuccess: {
+		LangEnglish:            "Resumed session %s in %s",
+		LangChinese:            "已恢复会话 %s（目录 %s）",
+		LangTraditionalChinese: "已恢復會話 %s（目錄 %s）",
+		LangJapanese:           "セッション %s を復元（ディレクトリ %s）",
+		LangSpanish:            "Sesión %s reanudada en %s",
 	},
 	MsgBuiltinCmdCommands: {
 		LangEnglish:            "Manage custom slash commands, arg: [add|del]",
