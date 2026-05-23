@@ -390,6 +390,7 @@ cc-connect update --pre     # Include pre-releases
 /new [name]       Start a new session
 /list             List all sessions
 /switch <id>      Switch session
+/resume <id>      Resume a session by full UUID across work directories (Claude Code only)
 /current          Show current session
 /dir [path|reset] Show, switch, or reset work directory
 ```

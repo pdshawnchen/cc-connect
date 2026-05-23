@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### New Features
+- **`/resume <session-id>`**: resume a session by full UUID across work directories — switches both the session and the project's work directory in one step. Claude Code only in this initial release; other agents will follow.
+
 ## v1.3.3-beta.2 (2026-05-09)
 
 Beta release with Slack Assistant API, DingTalk improvements, MAX platform webhook mode, and numerous platform fixes. No breaking changes.

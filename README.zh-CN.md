@@ -390,6 +390,7 @@ cc-connect update --pre     # 含预发布版本
 /new [名称]            创建新会话
 /list                  列出所有会话
 /switch <id>           切换会话
+/resume <id>           按完整 UUID 跨目录恢复会话（仅 Claude Code）
 /current               查看当前会话
 /dir [路径|reset]      查看、切换或重置工作目录
 ```
