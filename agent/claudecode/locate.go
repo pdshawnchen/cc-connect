@@ -91,6 +91,9 @@ func lookupInHistoryJSONL(ctx context.Context, path, sessionID string) (string, 
 			continue
 		}
 		if entry.SessionID == sessionID && entry.Project != "" {
+			if abs, err := filepath.Abs(entry.Project); err == nil {
+				return abs, true, nil
+			}
 			return entry.Project, true, nil
 		}
 	}
@@ -156,6 +159,9 @@ func readCwdFromJSONL(path string) (string, bool) {
 			continue
 		}
 		if entry.Cwd != "" {
+			if abs, err := filepath.Abs(entry.Cwd); err == nil {
+				return abs, true
+			}
 			return entry.Cwd, true
 		}
 	}
