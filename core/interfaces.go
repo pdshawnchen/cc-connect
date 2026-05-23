@@ -476,6 +476,23 @@ type WorkDirSwitcher interface {
 	GetWorkDir() string
 }
 
+// SessionLocator is an optional capability implemented by agents that can
+// reverse-lookup an absolute work directory from a session ID. Used by the
+// /resume command to switch into a session that may live under a different
+// work directory than the one currently bound to the agent.
+//
+// Implementations should treat sessionID as opaque and return:
+//   - ErrSessionNotFound when the ID is well-formed but unknown to the agent.
+//   - any other error wrapped with the agent name as a prefix
+//     (e.g. fmt.Errorf("claudecode: locate session: %w", err)).
+type SessionLocator interface {
+	LocateSession(ctx context.Context, sessionID string) (workDir string, err error)
+}
+
+// ErrSessionNotFound is returned by SessionLocator implementations when the
+// session ID is not present in the agent's local cache.
+var ErrSessionNotFound = errors.New("session not found")
+
 // AgentOptsProvider is an optional interface for agents that need to carry
 // their full configuration options when the engine clones a per-workspace
 // agent instance in multi-workspace mode. The engine merges the returned map
