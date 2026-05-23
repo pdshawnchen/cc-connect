@@ -1,0 +1,21 @@
+core/cmd_resume.go
+  s_e7075b9cdc5cc6::t_b48954b0483af6 25-28,30-31
+  s_e7075b9cdc5cc6::t_5f99b21be76375 115,117-119,122,127-129,131-136
+  s_e7075b9cdc5cc6::t_7c93c6d04edba6 80-87,92-93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.0",
+  "base_commit_sha": "b571c77ae08c05d680b7f3c847cd4adaf9c71883",
+  "prompts": {},
+  "sessions": {
+    "s_e7075b9cdc5cc6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8a94cc34-48cd-4cf4-b182-b378432c8206",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "chenxiangjing <chenxiangjing@insta360.com>"
+    }
+  }
+}
