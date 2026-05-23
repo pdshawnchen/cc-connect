@@ -7259,6 +7259,7 @@ func helpCardGroups() []helpCardGroup {
 				{command: "/list", action: "nav:/list"},
 				{command: "/current", action: "nav:/current"},
 				{command: "/switch", action: "nav:/list"},
+				{command: "/resume", action: "cmd:/resume"},
 				{command: "/search", action: "cmd:/search"},
 				{command: "/history", action: "nav:/history"},
 				{command: "/delete", action: "cmd:/delete"},
