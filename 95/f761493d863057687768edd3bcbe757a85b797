@@ -1,0 +1,20 @@
+agent/claudecode/locate.go
+  s_e7075b9cdc5cc6::t_0d5c98ccfc38a2 162-164
+  s_e7075b9cdc5cc6::t_4058150073c798 94-96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.0",
+  "base_commit_sha": "95f761493d863057687768edd3bcbe757a85b797",
+  "prompts": {},
+  "sessions": {
+    "s_e7075b9cdc5cc6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8a94cc34-48cd-4cf4-b182-b378432c8206",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "chenxiangjing <chenxiangjing@insta360.com>"
+    }
+  }
+}
