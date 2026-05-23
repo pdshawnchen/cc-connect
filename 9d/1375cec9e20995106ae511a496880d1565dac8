@@ -1,0 +1,21 @@
+core/interfaces.go
+  s_e7075b9cdc5cc6::t_14a90dc238a44d 479-495
+core/interfaces_session_locator_test.go
+  s_e7075b9cdc5cc6::t_afeaf5cf73ddca 1-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.0",
+  "base_commit_sha": "9d1375cec9e20995106ae511a496880d1565dac8",
+  "prompts": {},
+  "sessions": {
+    "s_e7075b9cdc5cc6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8a94cc34-48cd-4cf4-b182-b378432c8206",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "chenxiangjing <chenxiangjing@insta360.com>"
+    }
+  }
+}
