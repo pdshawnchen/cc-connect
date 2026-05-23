@@ -1,0 +1,20 @@
+core/i18n.go
+  s_e7075b9cdc5cc6::t_7f7b1eea7f5a9f 557-563
+  s_e7075b9cdc5cc6::t_9f40433cfc817b 3449-3490
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.0",
+  "base_commit_sha": "5c9957f804ee2484ab4da7d14c6909a3ff6ca4d0",
+  "prompts": {},
+  "sessions": {
+    "s_e7075b9cdc5cc6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8a94cc34-48cd-4cf4-b182-b378432c8206",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "chenxiangjing <chenxiangjing@insta360.com>"
+    }
+  }
+}
