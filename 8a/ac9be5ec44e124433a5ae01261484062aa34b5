@@ -1,0 +1,19 @@
+docs/superpowers/plans/2026-05-23-resume-command.md
+  s_e7075b9cdc5cc6::t_2fe46fc5e02ba9 1-1213
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.0",
+  "base_commit_sha": "8aac9be5ec44e124433a5ae01261484062aa34b5",
+  "prompts": {},
+  "sessions": {
+    "s_e7075b9cdc5cc6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8a94cc34-48cd-4cf4-b182-b378432c8206",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "chenxiangjing <chenxiangjing@insta360.com>"
+    }
+  }
+}
