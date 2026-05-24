@@ -1,0 +1,20 @@
+core/i18n.go
+  s_212edb5468ef41::t_f0d418a06b7db0 3497-3503
+  s_212edb5468ef41::t_6be1f634bf412b 564
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.0",
+  "base_commit_sha": "0bc5b45de6203db351ec1b5d2b0a03213d1de3d6",
+  "prompts": {},
+  "sessions": {
+    "s_212edb5468ef41": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6bf92258-602a-4b97-9bc6-a9e9488e4801",
+        "model": "glm-5.1"
+      },
+      "human_author": "chenxiangjing <chenxiangjing@insta360.com>"
+    }
+  }
+}
