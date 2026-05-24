@@ -299,3 +299,54 @@ func TestCmdResume_TruncatesLongLastMessage(t *testing.T) {
 		t.Fatalf("reply = %q, want truncation indicator", got)
 	}
 }
+
+func TestCmdResume_HistoryOnlyUserMessages_NoPreview(t *testing.T) {
+	a := &stubLocatorAgentWithHistory{
+		stubLocatorAgent: stubLocatorAgent{dir: "/tmp/foo", workDir: "/tmp/foo"},
+		history: []HistoryEntry{
+			{Role: "user", Content: "hello", Timestamp: time.Now()},
+			{Role: "user", Content: "anyone there?", Timestamp: time.Now()},
+		},
+	}
+	p := &stubPlatformEngine{n: "test"}
+	e := NewEngine("test", a, []Platform{p}, "", LangEnglish)
+	e.handleCommand(p, &Message{
+		SessionKey: "u1",
+		ReplyCtx:   "r1",
+		UserID:     "u1",
+		Platform:   "test",
+	}, "/resume "+validSID)
+
+	got := strings.Join(p.getSent(), "\n")
+	if !strings.Contains(got, validSID[:12]) {
+		t.Fatalf("reply = %q, want success message with short sid", got)
+	}
+	if strings.Contains(got, "📎") {
+		t.Fatalf("reply = %q, should NOT contain context preview when no assistant messages", got)
+	}
+}
+
+func TestCmdResume_EmptyAssistantMessage_NoPreview(t *testing.T) {
+	a := &stubLocatorAgentWithHistory{
+		stubLocatorAgent: stubLocatorAgent{dir: "/tmp/foo", workDir: "/tmp/foo"},
+		history: []HistoryEntry{
+			{Role: "assistant", Content: "", Timestamp: time.Now()},
+		},
+	}
+	p := &stubPlatformEngine{n: "test"}
+	e := NewEngine("test", a, []Platform{p}, "", LangEnglish)
+	e.handleCommand(p, &Message{
+		SessionKey: "u1",
+		ReplyCtx:   "r1",
+		UserID:     "u1",
+		Platform:   "test",
+	}, "/resume "+validSID)
+
+	got := strings.Join(p.getSent(), "\n")
+	if !strings.Contains(got, validSID[:12]) {
+		t.Fatalf("reply = %q, want success message with short sid", got)
+	}
+	if strings.Contains(got, "📎") {
+		t.Fatalf("reply = %q, should NOT contain context preview for empty assistant message", got)
+	}
+}
