@@ -103,12 +103,39 @@ func (e *Engine) cmdResume(p Platform, msg *Message, args []string) {
 	session := sessions.SwitchToAgentSession(msg.SessionKey, sid, agent.Name(), "")
 	session.ClearHistory()
 
-	// 7. audit + reply
+	// 7. fetch last assistant message for context preview
+	var lastMsg string
+	if hp, ok := agent.(HistoryProvider); ok {
+		if entries, err := hp.GetSessionHistory(e.ctx, sid, 10); err == nil {
+			for i := len(entries) - 1; i >= 0; i-- {
+				if entries[i].Role == "assistant" {
+					lastMsg = entries[i].Content
+					break
+				}
+			}
+		} else {
+			slog.Warn("audit: resume_history_error",
+				"user_id", msg.UserID, "platform", msg.Platform,
+				"project", e.name, "sid", sid, "error", err)
+		}
+	}
+
+	if lastMsg != "" {
+		if len([]rune(lastMsg)) > 300 {
+			lastMsg = string([]rune(lastMsg)[:300]) + "…"
+		}
+	}
+
+	// 8. audit + reply
 	slog.Info("audit: resume_executed",
 		"user_id", msg.UserID, "platform", msg.Platform,
 		"project", e.name, "sid", sid, "cross_dir", crossDir, "target_dir", targetDir)
-	e.reply(p, msg.ReplyCtx,
-		e.i18n.Tf(MsgResumeSuccess, shortSID(sid), targetDir))
+
+	replyText := e.i18n.Tf(MsgResumeSuccess, shortSID(sid), targetDir)
+	if lastMsg != "" {
+		replyText += "\n\n" + e.i18n.Tf(MsgResumeLastReply, lastMsg)
+	}
+	e.reply(p, msg.ReplyCtx, replyText)
 }
 
 // applyResumeWorkDir applies a work-directory switch as part of /resume.
