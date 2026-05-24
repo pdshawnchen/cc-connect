@@ -561,6 +561,7 @@ const (
 	MsgResumeNotFound    MsgKey = "resume_not_found"
 	MsgResumeError       MsgKey = "resume_error"
 	MsgResumeSuccess     MsgKey = "resume_success"
+	MsgResumeLastReply MsgKey = "resume_last_reply"
 
 	MsgDiffEmpty       MsgKey = "diff_empty"
 	MsgDiffNoDiff2HTML MsgKey = "diff_no_diff2html"
@@ -3492,6 +3493,13 @@ var messages = map[MsgKey]map[Language]string{
 		LangTraditionalChinese: "已恢復會話 %s（目錄 %s）",
 		LangJapanese:           "セッション %s を復元（ディレクトリ %s）",
 		LangSpanish:            "Sesión %s reanudada en %s",
+	},
+	MsgResumeLastReply: {
+		LangEnglish:            "📎 Last reply:\n> %s",
+		LangChinese:            "📎 最近回复：\n> %s",
+		LangTraditionalChinese: "📎 最近回覆：\n> %s",
+		LangJapanese:           "📎 最新の返信：\n> %s",
+		LangSpanish:            "📎 Última respuesta:\n> %s",
 	},
 	MsgBuiltinCmdCommands: {
 		LangEnglish:            "Manage custom slash commands, arg: [add|del]",
