@@ -1,0 +1,19 @@
+core/cmd_resume_test.go
+  s_212edb5468ef41::t_85aa235d794971 302-352
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.0",
+  "base_commit_sha": "2888d6964ef06baa9aa997fdf401ea3d5fb47b0d",
+  "prompts": {},
+  "sessions": {
+    "s_212edb5468ef41": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6bf92258-602a-4b97-9bc6-a9e9488e4801",
+        "model": "glm-5.1"
+      },
+      "human_author": "chenxiangjing <chenxiangjing@insta360.com>"
+    }
+  }
+}
