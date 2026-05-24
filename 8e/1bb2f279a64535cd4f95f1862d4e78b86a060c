@@ -1,0 +1,46 @@
+daemon/unsupported.go
+  s_212edb5468ef41::t_197d161efc884c 7,14-17
+daemon/windows.go
+  s_212edb5468ef41::t_197d161efc884c 16-20
+core/i18n.go
+  s_cc77a5943b3e93::t_6497c60dd40fd8 563-564
+  s_cc77a5943b3e93::t_19ad6485c99cba 3497
+core/cmd_resume.go
+  s_cc77a5943b3e93::t_77c1ae99165d5e 130-133
+  s_cc77a5943b3e93::t_65e6b80f60fdb2 138-156
+daemon/launchd.go
+  s_212edb5468ef41::t_197d161efc884c 16-20
+web/tsconfig.tsbuildinfo
+  s_212edb5468ef41::t_197d161efc884c 1
+agent/claudecode/claudecode.go
+  s_cc77a5943b3e93::t_23560d07f5ea91 1334-1337,1344
+core/cmd_resume_test.go
+  s_cc77a5943b3e93::t_ec174b5f7147c6 277-293,295-299,301,319,321-322
+  s_cc77a5943b3e93::t_6e3f4739c6e6b9 294
+agent/claudecode/claudecode_test.go
+  s_cc77a5943b3e93::t_759442c666e44a 415-416,419-421,424
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.0",
+  "base_commit_sha": "8e1bb2f279a64535cd4f95f1862d4e78b86a060c",
+  "prompts": {},
+  "sessions": {
+    "s_212edb5468ef41": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6bf92258-602a-4b97-9bc6-a9e9488e4801",
+        "model": "glm-5.1"
+      },
+      "human_author": "chenxiangjing <chenxiangjing@insta360.com>"
+    },
+    "s_cc77a5943b3e93": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fcb6c9a4-158c-465a-a18f-db7014941d5c",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "chenxiangjing <chenxiangjing@insta360.com>"
+    }
+  }
+}
