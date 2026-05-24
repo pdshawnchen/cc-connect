@@ -5,6 +5,7 @@ import (
 	"errors"
 	"strings"
 	"testing"
+	"time"
 )
 
 // stubLocatorAgent extends stubAgent with SessionLocator + WorkDirSwitcher.
@@ -31,6 +32,17 @@ type stubLocatorAgent_NoSwitcher struct {
 
 func (a *stubLocatorAgent_NoSwitcher) LocateSession(_ context.Context, _ string) (string, error) {
 	return a.dir, a.err
+}
+
+// stubLocatorAgentWithHistory extends stubLocatorAgent with HistoryProvider.
+type stubLocatorAgentWithHistory struct {
+	stubLocatorAgent
+	history []HistoryEntry
+	histErr error
+}
+
+func (a *stubLocatorAgentWithHistory) GetSessionHistory(_ context.Context, _ string, _ int) ([]HistoryEntry, error) {
+	return a.history, a.histErr
 }
 
 const validSID = "11111111-2222-3333-4444-555555555555"
@@ -213,5 +225,77 @@ func TestCmdResume_DisabledByRole(t *testing.T) {
 	wantPrefix := strings.Split(e.i18n.T(MsgCommandDisabled), "%s")[0]
 	if !strings.Contains(got, wantPrefix) {
 		t.Fatalf("reply = %q, want disabled message", got)
+	}
+}
+
+func TestCmdResume_ShowsLastAssistantMessage(t *testing.T) {
+	a := &stubLocatorAgentWithHistory{
+		stubLocatorAgent: stubLocatorAgent{dir: "/tmp/foo", workDir: "/tmp/foo"},
+		history: []HistoryEntry{
+			{Role: "user", Content: "fix the bug", Timestamp: time.Now()},
+			{Role: "assistant", Content: "I fixed the bug by adding null checks.", Timestamp: time.Now()},
+		},
+	}
+	p := &stubPlatformEngine{n: "test"}
+	e := NewEngine("test", a, []Platform{p}, "", LangEnglish)
+	e.handleCommand(p, &Message{
+		SessionKey: "u1",
+		ReplyCtx:   "r1",
+		UserID:     "u1",
+		Platform:   "test",
+	}, "/resume "+validSID)
+
+	got := strings.Join(p.getSent(), "\n")
+	if !strings.Contains(got, "I fixed the bug by adding null checks.") {
+		t.Fatalf("reply = %q, want last assistant message included", got)
+	}
+	if !strings.Contains(got, "📎") {
+		t.Fatalf("reply = %q, want context preview marker", got)
+	}
+}
+
+func TestCmdResume_NoHistoryProvider_StillSucceeds(t *testing.T) {
+	a := &stubLocatorAgent{dir: "/tmp/foo", workDir: "/tmp/foo"}
+	p := &stubPlatformEngine{n: "test"}
+	e := NewEngine("test", a, []Platform{p}, "", LangEnglish)
+	e.handleCommand(p, &Message{
+		SessionKey: "u1",
+		ReplyCtx:   "r1",
+		UserID:     "u1",
+		Platform:   "test",
+	}, "/resume "+validSID)
+
+	got := strings.Join(p.getSent(), "\n")
+	if !strings.Contains(got, validSID[:12]) {
+		t.Fatalf("reply = %q, want success message with short sid", got)
+	}
+	if strings.Contains(got, "📎") {
+		t.Fatalf("reply = %q, should NOT contain context preview when no history available", got)
+	}
+}
+
+func TestCmdResume_TruncatesLongLastMessage(t *testing.T) {
+	longMsg := strings.Repeat("x", 400)
+	a := &stubLocatorAgentWithHistory{
+		stubLocatorAgent: stubLocatorAgent{dir: "/tmp/foo", workDir: "/tmp/foo"},
+		history: []HistoryEntry{
+			{Role: "assistant", Content: longMsg, Timestamp: time.Now()},
+		},
+	}
+	p := &stubPlatformEngine{n: "test"}
+	e := NewEngine("test", a, []Platform{p}, "", LangEnglish)
+	e.handleCommand(p, &Message{
+		SessionKey: "u1",
+		ReplyCtx:   "r1",
+		UserID:     "u1",
+		Platform:   "test",
+	}, "/resume "+validSID)
+
+	got := strings.Join(p.getSent(), "\n")
+	if strings.Contains(got, longMsg) {
+		t.Fatalf("reply should contain truncated message, not full 400-char message")
+	}
+	if !strings.Contains(got, "…") {
+		t.Fatalf("reply = %q, want truncation indicator", got)
 	}
 }
