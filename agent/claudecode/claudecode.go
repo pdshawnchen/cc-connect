@@ -1331,26 +1331,19 @@ func boolVal(m map[string]any, key string) bool {
 }
 
 // encodeClaudeProjectKey converts an absolute path to Claude Code's project key format.
-// Claude Code encodes paths by:
-//  1. Replacing path separators (/ or \) with "-"
-//  2. Replacing colons (:) with "-" (Windows drive letters)
-//  3. Replacing underscores (_) with "-"
-//  4. Replacing spaces and tildes (~) with "-" (common in macOS iCloud paths like
-//     "/Users/x/Library/Mobile Documents/com~apple~CloudDocs/...")
-//  5. Replacing all non-ASCII characters with "-"
+// Claude Code encodes paths by replacing every character that is NOT an ASCII
+// letter (a-z, A-Z), digit (0-9), or hyphen (-) with "-". This preserves
+// project names like "cc-connect" while encoding separators, dots, underscores,
+// spaces, tildes, colons, and all non-ASCII characters as hyphens.
 func encodeClaudeProjectKey(absPath string) string {
 	// First, normalize to forward slashes for consistent processing
 	normalized := strings.ReplaceAll(absPath, "\\", "/")
 
-	// Build the encoded key character by character
 	var result strings.Builder
 	for _, r := range normalized {
-		if r == '/' || r == ':' || r == '_' || r == ' ' || r == '~' {
-			result.WriteRune('-')
-		} else if r < 128 { // ASCII range (0-127)
+		if (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9') || r == '-' {
 			result.WriteRune(r)
 		} else {
-			// Non-ASCII characters become hyphens
 			result.WriteRune('-')
 		}
 	}

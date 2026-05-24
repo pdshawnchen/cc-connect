@@ -13,6 +13,11 @@ import (
 	"strings"
 )
 
+// CheckLinger is a no-op stub on Windows; linger is systemd-specific.
+func CheckLinger() (bool, string) {
+	return true, os.Getenv("USER")
+}
+
 const (
 	windowsTaskName   = ServiceName
 	windowsScriptName = "cc-connect-daemon.ps1"

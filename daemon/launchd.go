@@ -13,6 +13,11 @@ import (
 	"time"
 )
 
+// CheckLinger is a no-op stub on macOS; linger is systemd-specific.
+func CheckLinger() (bool, string) {
+	return true, os.Getenv("USER")
+}
+
 const (
 	launchdLabel = "com.cc-connect.service"
 )

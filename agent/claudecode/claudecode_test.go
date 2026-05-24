@@ -412,6 +412,16 @@ func TestEncodeClaudeProjectKey(t *testing.T) {
 			input:    "",
 			expected: "",
 		},
+		{
+			name:     "path with dots (file extension in dir name)",
+			input:    "/Users/username/Desktop/WORK/insta360.ios.bak",
+			expected: "-Users-username-Desktop-WORK-insta360-ios-bak",
+		},
+		{
+			name:     "path with .claude directory",
+			input:    "/Users/username/Desktop/GITHUB/Lookin/.claude/worktrees/chat-ui-webview",
+			expected: "-Users-username-Desktop-GITHUB-Lookin--claude-worktrees-chat-ui-webview",
+		},
 	}
 
 	for _, tt := range tests {

@@ -4,9 +4,15 @@ package daemon
 
 import (
 	"fmt"
+	"os"
 	"runtime"
 )
 
 func newPlatformManager() (Manager, error) {
 	return nil, fmt.Errorf("daemon management is not supported on %s; use a process manager (e.g. nssm, pm2) instead", runtime.GOOS)
+}
+
+// CheckLinger is a no-op stub on non-Linux platforms; linger is systemd-specific.
+func CheckLinger() (bool, string) {
+	return true, os.Getenv("USER")
 }

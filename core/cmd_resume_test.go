@@ -274,8 +274,31 @@ func TestCmdResume_NoHistoryProvider_StillSucceeds(t *testing.T) {
 	}
 }
 
+func TestCmdResume_ShortMessageShownInFull(t *testing.T) {
+	msg := strings.Repeat("x", 400) // under 4000 threshold
+	a := &stubLocatorAgentWithHistory{
+		stubLocatorAgent: stubLocatorAgent{dir: "/tmp/foo", workDir: "/tmp/foo"},
+		history: []HistoryEntry{
+			{Role: "assistant", Content: msg, Timestamp: time.Now()},
+		},
+	}
+	p := &stubPlatformEngine{n: "test"}
+	e := NewEngine("test", a, []Platform{p}, "", LangEnglish)
+	e.handleCommand(p, &Message{
+		SessionKey: "u1",
+		ReplyCtx:   "r1",
+		UserID:     "u1",
+		Platform:   "test",
+	}, "/resume "+validSID)
+
+	got := strings.Join(p.getSent(), "\n")
+	if !strings.Contains(got, msg) {
+		t.Fatalf("reply should contain full message when under 4000-char limit")
+	}
+}
+
 func TestCmdResume_TruncatesLongLastMessage(t *testing.T) {
-	longMsg := strings.Repeat("x", 400)
+	longMsg := strings.Repeat("x", 5000) // over 4000 threshold
 	a := &stubLocatorAgentWithHistory{
 		stubLocatorAgent: stubLocatorAgent{dir: "/tmp/foo", workDir: "/tmp/foo"},
 		history: []HistoryEntry{
@@ -293,10 +316,10 @@ func TestCmdResume_TruncatesLongLastMessage(t *testing.T) {
 
 	got := strings.Join(p.getSent(), "\n")
 	if strings.Contains(got, longMsg) {
-		t.Fatalf("reply should contain truncated message, not full 400-char message")
+		t.Fatalf("reply should contain truncated message, not full 5000-char message")
 	}
-	if !strings.Contains(got, "…") {
-		t.Fatalf("reply = %q, want truncation indicator", got)
+	if !strings.Contains(got, "✂") {
+		t.Fatalf("reply = %q, want head-tail truncation marker", got)
 	}
 }
 

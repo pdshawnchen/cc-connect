@@ -120,12 +120,6 @@ func (e *Engine) cmdResume(p Platform, msg *Message, args []string) {
 		}
 	}
 
-	if lastMsg != "" {
-		if len([]rune(lastMsg)) > 300 {
-			lastMsg = string([]rune(lastMsg)[:300]) + "…"
-		}
-	}
-
 	// 8. audit + reply
 	slog.Info("audit: resume_executed",
 		"user_id", msg.UserID, "platform", msg.Platform,
@@ -133,9 +127,33 @@ func (e *Engine) cmdResume(p Platform, msg *Message, args []string) {
 
 	replyText := e.i18n.Tf(MsgResumeSuccess, shortSID(sid), targetDir)
 	if lastMsg != "" {
-		replyText += "\n\n" + e.i18n.Tf(MsgResumeLastReply, lastMsg)
+		prefix := "\n\n" + e.i18n.T(MsgResumeLastReplyHeader) + "\n"
+		overhead := len([]rune(replyText)) + len([]rune(prefix))
+		lastMsg = truncateHeadTail(lastMsg, resumePreviewMaxLen-overhead)
+		replyText += prefix + lastMsg
 	}
 	e.reply(p, msg.ReplyCtx, replyText)
+}
+
+// resumePreviewMaxLen is the maximum rune count for the last-reply preview.
+// Below this limit the full message is shown; above it the head and tail are
+// kept with a truncation marker inserted in the middle.
+const resumePreviewMaxLen = 4000
+
+// truncateHeadTail returns s unchanged when its rune count ≤ maxLen.
+// Otherwise it keeps a head and tail portion, inserting a truncation marker
+// between them so the total output stays within maxLen runes.
+func truncateHeadTail(s string, maxLen int) string {
+	runes := []rune(s)
+	if len(runes) <= maxLen {
+		return s
+	}
+	sep := "\n── ✂ ──\n"
+	sepRunes := []rune(sep)
+	available := maxLen - len(sepRunes)
+	headLen := available / 2
+	tailLen := available - headLen
+	return string(runes[:headLen]) + sep + string(runes[len(runes)-tailLen:])
 }
 
 // applyResumeWorkDir applies a work-directory switch as part of /resume.
