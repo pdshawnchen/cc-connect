@@ -1,0 +1,19 @@
+docs/superpowers/specs/2026-05-24-resume-context-preview-design.md
+  s_212edb5468ef41::t_6345009001f62c 1-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.0",
+  "base_commit_sha": "d10b04e276577da85ad374327575d0100860279b",
+  "prompts": {},
+  "sessions": {
+    "s_212edb5468ef41": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6bf92258-602a-4b97-9bc6-a9e9488e4801",
+        "model": "glm-5.1"
+      },
+      "human_author": "chenxiangjing <chenxiangjing@insta360.com>"
+    }
+  }
+}
